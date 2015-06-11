@@ -1,6 +1,5 @@
-Note: This software is no longer being actively maintained. The last updates were made in December 2011.
+*Note: This software is no longer being actively maintained. The last updates were made in December 2011.*
 
-# Introduction #
 Vehicular ad-hoc networks (VANETs) are networks in which each node is a vehicle. Such systems aim to provide communications between individual vehicles and between vehicles and nearby fixed equipment, or roadside units. The goal of VANETs, and more broadly vehicular networks, is to improve traffic safety by providing timely information to drivers and concerned authorities. The development of VANETs has received much attention from the automotive industry and government agencies, including the US Department of Transportation (DOT) which has launched the IntelliDrive initiative (US-DOT 2010). The US DOT reports that in 2008, 37,000 people died in traffic accidents in the US. The agency sees the promise of IntelliDrive, and VANETs in general, to be able to significantly reduce that number.
 
 In order to provide applications that can fulfill this vision, approaches must be thoroughly evaluated. There are a limited number of testbeds with instrumented vehicles and roadside units. As this is prohibitively expensive for most academic researchers, the majority of evaluation studies have been performed via simulation. VANET simulations have typically been segregated into traffic simulations and network simulations. Traffic simulators, such as CORSIM (Halati et al. 1997), SUMO (Krajzewicz et al. 2006), VISSIM (PTV America 2010), and VanetMobiSim (Fiore et al. 2006) have been used to generate realistic mobility traces of vehicle traffic. These traces would then be fed into well-known network simulators such as ns-2 (Breslau et al. 2000), QualNet (Scalable Network Technologies 2010), OPNET (2010), or GloMoSim (Zeng et al. 1998) to measure network performance. VANET tools such as TraNS (Piorkowski et al. 2008) and MOVE (Karnadi et al. 2007) have been used to facilitate this interaction between traffic and network simulators. More recently, researchers have developed integrated simulators such as ASH (Ibrahim and Weigle 2008) and Gorgorin et al. (2006) that allow feedback between the applications using the network and the traffic model. This is important because the goal of most VANET applications is to provide drivers with information that may change their driving behavior or allow them to make more informed decisions (e.g., start braking now, or take the next exit to avoid a traffic jam). Interested readers can find detailed comparisons of various VANET simulators in Hassan (2009) and Yan et al. (2009).
@@ -11,80 +10,32 @@ We have implemented IDM and the MOBIL lane change model (Treiber and Helbing 200
 
 Future work will add the ability to read in and use detailed maps, in addition to implementing and developing the WAVE/DSRC standard in ns-3. This will allow users to simulate realistic wireless communication for VANETs based on the standard, which includes multi-channel operation. We hope that this addition to ns-3 along with our future work will allow researchers to easily perform high-quality VANET simulations.
 
-# Installation #
+Citation Request: If you use this in your work, please cite 
 
-## Step 1 ##
-  1. Get a local copy of the ns-3 from https://www.nsnam.org/ns-3-8/
+> Hadi Arbabi and Michele C. Weigle, "Highway Mobility and Vehicular Ad-Hoc Networks in ns-3," In *Proceedings of the Winter 
+> Simulation Conference*. Baltimore, MD, December 2010, pp. 2991-3003.
+ * http://dx.doi.org/10.1109/WSC.2010.5678993
+ * http://www.cs.odu.edu/~mweigle/papers/arbabi-wsc10.pdf
 
-## Step 2 ##
-  1. Create a directory named "vanet-highway" inside "my-ns-3-directory" and copy the source code, header files, and subfolders found in [vanet-highway-version2.zip](https://github.com/weiglemc/ns-3-highway-mobility/releases/download/dec11/vanet-highway-version2.zip) from [Releases](https://github.com/weiglemc/ns-3-highway-mobility/releases).
+and
 
+> Bradley Dupont, "Improvements in VANET Simulator in ns-3", Masters Project, Department of Computer Science, Old Dominion University, December 2011.
+* http://www.cs.odu.edu/~mweigle/papers/dupont-ms-proj-11.pdf
 
-## Step 3 ##
-  1. Add this line to the wscript file inside "my-ns-3-directory"
-```
-bld.add_subdirs('vanet-highway') 
-```
-
-# How To Run #
-ns-3 experiments can be run using Python waf command.
-Experiment names are usually defined in their corresponding wscripts usually exist inside their directory.
-
-## Example 1 ##
-The following command will simply run a pre-existing ns-3 application called hello-simulator. Inside my-ns-3-directory:
-```
-./waf --run "hello-simulator"
-```
-
-Use this command to see list of all existing experiments:
-```
-./waf --run all
-```
-
-## Example 2 ##
-We have provided an example code and test. Our example code accepts command line arguments. The example can be run with the following command:
-```
-./waf --run 'vanet-highway-test --project=./vanet-highway/Examples/SimpleStraightHighway.xml --enablevehiclereceive=1'
-```
-This will run highway for 30 seconds.  Two files will be created in "my-ns-3-directory".  "vehicleTrace.csv" will contain information on vehicle location.  "networkTrace.csv" will contain information on messages received by vehicles.
-vehicleTrace.csv has the following columns:
-```
-Simulation Time (Nanoseconds)
-Vehicle ID (Integer)
-Type ID (0 for Vehicle, 1 for Obstacle, 2 for traffic light)
-X Position (double)
-Y Position (double)
-Direction (double)
-Velocity (double)
-Acceleration (double)
-```
-
-networkTrace.csv has the following columns:
-```
-Simulation Time (Nanoseconds)
-Vehicle ID (Integer)
-Message (String)
-User Index (an integer based on the type of message)
-```
-
-### Command Line Arguments ###
-Use this command to see list of all command line arguments defined for vanet-highway-test.
-```
-./waf --run "vanet-highway-test --PrintHelp"
-```
-
-
-# ns-3 Versions Supported #
+### ns-3 Versions Supported ###
 
 This version of the code has been developed and tested on ns-3.9.
 
-# Documentation #
+### Installation ###
+See the separate wiki page [Installation](https://github.com/weiglemc/ns-3-highway-mobility/wiki/Installation)
+
+### Documentation ###
   1. It is included in the download zip in a folder called Documentation.  It includes the original Master's paper and presentation which documents the architecture of the code.
   1. The PDF "SimpleHighwayExample" details the example code.
   1. The download also includes a much more complex XML configuration file in the "Examples" folder for a four-way intersection.
 
-# Original Code #
+### Original Code ###
 The wiki page documenting how to use the original version is available at [Legacy Highway Simulator](https://github.com/weiglemc/ns-3-highway-mobility/wiki/Legacy-Highway-Simulator)
 
-# Vehicle Viewer #
+### Vehicle Viewer ###
 There is a utility Java project for visualizing vehicle simulations.  It is available for [download](https://github.com/weiglemc/ns-3-highway-mobility/releases/download/dec11/VehicleViewer.zip) from [Releases](https://github.com/weiglemc/ns-3-highway-mobility/releases).  Note that the project is currently in beta and not all functions are available.  See the included README file for more information.
