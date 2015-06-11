@@ -14,13 +14,10 @@ Future work will add the ability to read in and use detailed maps, in addition t
 # Installation #
 
 ## Step 1 ##
-  1. Get a local copy of the ns-3 from repository
-```
-hg clone http://code.nsnam.org/ns-3.8 my-ns-3-directory
-```
+  1. Get a local copy of the ns-3 from https://www.nsnam.org/ns-3-8/
 
 ## Step 2 ##
-  1. Create a diretory named "vanet-highway" inside "my-ns-3-directory" and copy the source code, header files, and subfolders found in [vanet-highway.zip](http://code.google.com/p/ns-3-highway-mobility/downloads/detail?name=vanet-highway-version2.zip&can=2&q=) from [download section](http://code.google.com/p/ns-3-highway-mobility/downloads/list).
+  1. Create a directory named "vanet-highway" inside "my-ns-3-directory" and copy the source code, header files, and subfolders found in [vanet-highway-version2.zip](https://github.com/weiglemc/ns-3-highway-mobility/releases/download/dec11/vanet-highway-version2.zip) from [Releases](https://github.com/weiglemc/ns-3-highway-mobility/releases).
 
 
 ## Step 3 ##
@@ -87,8 +84,7 @@ This version of the code has been developed and tested on ns-3.9.
   1. The download also includes a much more complex XML configuration file in the "Examples" folder for a four-way intersection.
 
 # Original Code #
-The wiki page documenting how to use the original version is available at [HighwaySimulatorLegacy](http://code.google.com/p/ns-3-highway-mobility/wiki/HighwaySimulatorLegacy)
+The wiki page documenting how to use the original version is available at [Legacy Highway Simulator](https://github.com/weiglemc/ns-3-highway-mobility/wiki/Legacy-Highway-Simulator)
 
 # Vehicle Viewer #
-There is a utility Java project for visualizing vehicle simulations.  It is available for [download](http://code.google.com/p/ns-3-highway-mobility/downloads/detail?name=VehicleViewer.zip&can=2&q=) from [download list](http://code.google.com/p/ns-3-highway-mobility/downloads/list).  Note that the project is currently in beta and not all functions are available.  See the included README file for more information.
-
+There is a utility Java project for visualizing vehicle simulations.  It is available for [download](https://github.com/weiglemc/ns-3-highway-mobility/releases/download/dec11/VehicleViewer.zip) from [Releases](https://github.com/weiglemc/ns-3-highway-mobility/releases).  Note that the project is currently in beta and not all functions are available.  See the included README file for more information.
